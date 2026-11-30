@@ -27,7 +27,6 @@ $classIndex = [
 	//logged in:
 	'GetStrippedStudyList' => 'backend\admin\features\loggedIn\GetStrippedStudyList',
 	'GetStudyFromQuestionnaireId' => 'backend\admin\features\loggedIn\GetStudyFromQuestionnaireId',
-	'GetFullStudy' => 'backend\admin\features\loggedIn\GetFullStudy',
 	'ChangePassword' => 'backend\admin\features\loggedIn\ChangePassword',
 	'ChangeAccountName' => 'backend\admin\features\loggedIn\ChangeAccountName',
 	'GetTokenList' => 'backend\admin\features\loggedIn\GetTokenList',
@@ -38,6 +37,7 @@ $classIndex = [
 	'DeleteBookmark' => 'backend\admin\features\loggedIn\DeleteBookmark',
 	
 	//msg:
+	'GetFullStudy' => 'backend\admin\features\readPermission\GetFullStudy',
 	'ListParticipants' => 'backend\admin\features\messagePermission\ListParticipants',
 	'ListMessages' => 'backend\admin\features\messagePermission\ListMessages',
 	'ListUserWithMessages' => 'backend\admin\features\messagePermission\ListUserWithMessages',

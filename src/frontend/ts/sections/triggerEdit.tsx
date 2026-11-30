@@ -19,6 +19,7 @@ import { Study } from "../data/study/Study";
 import { BtnAdd, BtnCopy, BtnTrash } from "../components/Buttons";
 import warnSvg from "../../imgs/icons/warn.svg?raw";
 import { SectionData } from "../site/SectionData";
+import "./triggerEdit.css";
 
 class SpecificQuestionnaireTransformer implements Transformer {
 	private readonly eventTrigger: EventTrigger
@@ -268,13 +269,13 @@ export class Content extends SectionContent {
 
 				<label class="spacingLeft">
 					<small>{signalTime.random.get() ? Lang.get("startTime") : Lang.get("time")}</small>
-					<input type="time" {...BindObservable(signalTime.startTimeOfDay, TimeTransformer)} />
+					<input type="time" {...BindObservable(signalTime.startTimeOfDay, new TimeTransformer())} />
 				</label>
 
 				{signalTime.random.get() &&
 					<label class="spacingLeft">
 						<small>{Lang.get("endTime")}</small>
-						<input type="time" {...BindObservable(signalTime.endTimeOfDay, TimeTransformer)} />
+						<input type="time" {...BindObservable(signalTime.endTimeOfDay, new TimeTransformer())} />
 					</label>
 				}
 

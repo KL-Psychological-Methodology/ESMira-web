@@ -181,7 +181,7 @@ class PathsFS {
 	}
 	
 	static function fileLangConfig(int $studyId, string $code): string {
-		return self::folderLangs($studyId) . "/$code.json";
+		return self::folderLangs($studyId) . '/' . Paths::makeSafe($code) . ".json";
 	}
 	
 	static function fileLangImpressum(string $code): string {
@@ -331,7 +331,7 @@ class PathsFS {
 	}
 	
 	static function fileFallbackLangConfig(string $encodedUrl, int $studyId, string $code): string {
-		return self::folderFallbackStudyLangs($encodedUrl, $studyId) . "$code.json";
+		return self::folderFallbackStudyLangs($encodedUrl, $studyId) . Paths::makeSafe($code) . ".json";
 	}
 	
 	static function filePluginMetadata(string $pluginId, string $pluginPath = null): string {
