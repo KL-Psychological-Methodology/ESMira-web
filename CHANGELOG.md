@@ -1,3 +1,3 @@
 ### ✏️ Changed
 
-- Fixed three security vulnerabilities relating to access to study files.
+- Fixed a remaining security vulnerability relating to access to study files.
