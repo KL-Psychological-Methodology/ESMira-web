@@ -13,7 +13,7 @@ class GetFullStudy extends IsLoggedIn {
     public function execAndOutput() {
         if ($this->studyId == 0)
             throw new PageFlowException('Missing study id');
-        if (!($this->isAdmin || Permission::hasPermission($this->studyId, 'read') || Permission::hasPermission($this->studyId, 'write') || Permission::hasPermission($this->studyId, 'read')))
+        if (!($this->isAdmin || Permission::hasPermission($this->studyId, 'read') || Permission::hasPermission($this->studyId, 'write') || Permission::hasPermission($this->studyId, 'reward')))
             throw new PageFlowException('No permission');
 
         $studyStore = Configs::getDataStore()->getStudyStore();
