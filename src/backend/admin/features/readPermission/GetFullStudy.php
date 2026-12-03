@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\admin\features\loggedIn;
+namespace backend\admin\features\readPermission;
 
 use backend\admin\HasWritePermission;
 use backend\admin\IsLoggedIn;
