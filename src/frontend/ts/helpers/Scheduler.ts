@@ -42,7 +42,7 @@ class Alarm {
 	}
 }
 
-class Interval {
+export class Interval {
 	public readonly start: number
 	public readonly end: number
 	public readonly includesMidnight: boolean

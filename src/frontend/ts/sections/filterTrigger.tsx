@@ -21,6 +21,8 @@ import { getMidnightMillis, timeStampToTimeString } from "../constants/methods";
 import { SectionData } from "../site/SectionData";
 import { CodeEditor } from "../components/CodeEditor";
 import { Study } from "../data/study/Study";
+import { Interval, Scheduler } from "../helpers/Scheduler";
+import { forEach } from "@tiptap/core/dist/commands";
 
 
 interface FilterEntry {
@@ -131,6 +133,31 @@ export class Content extends SectionContent {
 		return Lang.get("x_times_between_y_and_z", count, timeStampToTimeString(midnight + lowest), timeStampToTimeString(midnight + highest))
 	}
 
+	private hasOverlapError(questionnaire: Questionnaire): boolean {
+		if (!questionnaire.completableAtSpecificTime.get()) {
+			return false
+		}
+
+		const filterInterval = new Interval(questionnaire.completableAtSpecificTimeStart.get(), questionnaire.completableAtSpecificTimeEnd.get())
+
+		for (let actionTrigger of questionnaire.actionTriggers.get()) {
+			const schedule = this.getSchedule(actionTrigger)
+			if (schedule == null) {
+				continue
+			}
+			for (let signalTime of schedule.signalTimes.get()) {
+				const startTime = signalTime.startTimeOfDay.get()
+				const endTime = signalTime.random.get() ? signalTime.endTimeOfDay.get() : signalTime.startTimeOfDay.get()
+				const signalTimeInterval = new Interval(startTime, endTime)
+				if (filterInterval.getOverlaps(signalTimeInterval).length == 0) {
+					return true
+				}
+			}
+		}
+
+		return false
+	}
+
 	public getView(): Vnode<any, any> {
 		const study = this.getStudyOrThrow()
 		if (!study.questionnaires.get().length)
@@ -179,6 +206,19 @@ export class Content extends SectionContent {
 							<small>{Lang.get("script_filter")}{NotCompatibleIcon("Web")}</small>
 							{CodeEditor(questionnaire.scriptFilter)}
 						</div>
+					</div>
+				})
+			)}
+			{this.hasOverlapError(questionnaire) && DashRow(
+				DashElement("stretched", {
+					content: <div>
+						<small class="center"><div class="inlineIcon">{m.trust(warnSvg)}</div>{
+							Lang.get(
+								"warning_filter_schedules_no_overlap",
+								(new TimeTransformer(false)).toAttribute(questionnaire.completableAtSpecificTimeStart.get()).toString(),
+								(new TimeTransformer(false)).toAttribute(questionnaire.completableAtSpecificTimeEnd.get()).toString()
+							)
+						}</small>
 					</div>
 				})
 			)}

@@ -721,5 +721,6 @@
 	"reward_calculation_questionnaire_max": "Maximum contribution from questionnaire",
 	"reward_amount": "Reward amount",
 	"reward_calculation_description": "Reward calculation description",
-	"reward_calculation_currency": "Currency"
+	"reward_calculation_currency": "Currency",
+	"warning_filter_schedules_no_overlap": "At least one schedule lies outside the interval %s - %s, specified by a filter. This will cause errors."
 }

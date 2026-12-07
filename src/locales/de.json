@@ -715,5 +715,6 @@
 	"reward_calculation_questionnaire_max": "Maximaler Betrag des Fragebogens",
 	"reward_amount": "Belohnungsbetrag",
 	"reward_calculation_description": "Erklärung Belohnungsberechnung",
-	"reward_calculation_currency": "Währung"
+	"reward_calculation_currency": "Währung",
+	"warning_filter_schedules_no_overlap": "Mindestens ein Zeitplan liegt außerhalb des Intervalls %s - %s, welches durch einen Filter festgelegt wird. Dies wird zu Fehlern führen."
 }
