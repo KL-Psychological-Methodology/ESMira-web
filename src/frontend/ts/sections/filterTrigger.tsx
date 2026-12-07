@@ -313,7 +313,7 @@ export class Content extends SectionContent {
 			},
 			{
 				title: questionnaire.completableAtSpecificTime.get()
-					? `${Lang.getWithColon("only_at_specific_time")} ${(new TimeTransformer(false)).toAttribute(questionnaire.completableAtSpecificTimeStart.get())} - ${(new TimeTransformer()).toAttribute(questionnaire.completableAtSpecificTimeEnd.get())}`
+					? `${Lang.getWithColon("only_at_specific_time")} ${(new TimeTransformer(false)).toAttribute(questionnaire.completableAtSpecificTimeStart.get())} - ${(new TimeTransformer(false)).toAttribute(questionnaire.completableAtSpecificTimeEnd.get())}`
 					: Lang.get("only_at_specific_time"),
 				isActive: () => questionnaire.completableAtSpecificTime.get(),
 				dropdownView:
