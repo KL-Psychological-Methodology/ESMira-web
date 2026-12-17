@@ -75,4 +75,18 @@ class MainTest extends BaseTestSetup {
 	function test_arrayToCSV() {
 		$this->assertEquals('"key1","key2","key3"', Main::arrayToCSV(['key1', 'key2', 'key3'], ','));
 	}
+
+	function test_escapeCsvValue() {
+		$this->assertEquals('""', Main::escapeCsvValue(''));
+		$this->assertEquals('"I am innocent."', Main::escapeCsvValue('I am innocent.'));
+		$this->assertEquals('"-273.15"', Main::escapeCsvValue('-273.15'));
+		$this->assertEquals('"9.75"', Main::escapeCsvValue('9.75'));
+		$this->assertEquals('"\'=SUM(21+21)"', Main::escapeCsvValue('=SUM(21+21)'));
+		$this->assertEquals('"\'-one"', Main::escapeCsvValue('-one'));
+		$this->assertEquals("\"'\tStandMyGround\"", Main::escapeCsvValue("\tStandMyGround"));
+		$this->assertEquals('"\'＝SUM(21+21)"', Main::escapeCsvValue('＝SUM(21+21)'));
+		$this->assertEquals('"Stand""by""me"', Main::escapeCsvValue('Stand"by"me'));
+		$this->assertEquals('"0"', Main::escapeCsvValue('0'));
+	}
+
 }

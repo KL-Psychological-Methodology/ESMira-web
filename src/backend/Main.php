@@ -132,4 +132,26 @@ class Main {
     static function arrayToCSV(array $data, string $csvDelimiter): string {
         return '"' . implode('"' . $csvDelimiter . '"', $data) . '"';
     }
+
+	public static function escapeCsvValue(string $value): string {
+		if($value === '') {
+			return '""';
+		}
+
+		$newValue = $value;
+		$isNumber = false;
+		if(preg_match('/^-?\d+(\.\d+)?([eE][-+]?\d+)?$/', $value) === 1) {
+			$isNumber = true;
+		}
+		$startsWithDangerousCharacter = in_array(mb_substr($value, 0,1), ["=", "+", "-", "@", "\t", "\r","\n", "＝", "＋", "－", "＠"]);
+
+		 if(!$isNumber && $startsWithDangerousCharacter) {
+                    $newValue = "'" . $value;
+         }
+
+	 	$newValue = str_replace('"', '""', $newValue);
+	 	$safeValue = '"' . $newValue . '"';
+
+	 	return $safeValue;
+	}
 }
