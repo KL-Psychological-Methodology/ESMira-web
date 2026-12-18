@@ -77,6 +77,18 @@ class Paths {
 	public static function fileDataFromData(int $studyId, string $userId, int $entryId, string $key): string {
 		return self::folderData($studyId) . Paths::makeUrlFriendly(Paths::publicFileMedia($userId, $entryId, $key));
 	}
+
+	public static function itemDataFileName(int $questionnaireInternalId, string $key): string {
+		return $questionnaireInternalId . '-' . $key;
+	}
+
+	public static function publicFileItemData(int $questionnaireInternalId, string $key): string {
+		return self::publicFileDataFromFileName(Paths::itemDataFileName($questionnaireInternalId, $key));
+	}
+
+	public static function fileItemData(int $studyId, int $questionnaireInternalId, string $key): string {
+		return self::folderData($studyId) . Paths::makeUrlFriendly(Paths::itemDataFileName($questionnaireInternalId,$key));
+	}
     
 	/**
 	 * Decodes a URL-friendly formatted string by reversing the Base64 encoding process
