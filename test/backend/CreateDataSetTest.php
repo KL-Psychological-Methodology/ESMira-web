@@ -574,8 +574,13 @@ class CreateDataSetTest extends BaseTestSetup {
 				$data = $cacheArray->data[0];
 
 				$this->assertEquals(
-					Paths::publicFileDataFromData($this->userId, 0, $itemKey),
+					Paths::publicFileItemData($this->questionnaireId, $itemKey) . '#0',
 					$data[$itemKey]
+				);
+
+				$this->assertEquals(
+					Paths::fileItemData($this->studyId, $this->questionnaireId, $itemKey) . '#0',
+					$cache->getFileCache()[$this->dataSetId][0]->internalPath
 				);
 
 				$this->checkIds($cacheArray, $successCallback);

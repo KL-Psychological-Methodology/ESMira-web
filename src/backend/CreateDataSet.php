@@ -221,11 +221,12 @@ class CreateDataSet {
 						function($userId, $entryId, $key) { return Paths::publicFileAudioFromData($userId, $entryId, $key); }
 					);
 				case 'data':
+					$questionnaireId = (int) ($dataSet->questionnaireInternalId ?? -1);
 					return $this->prepareFile(
 						$dataSet,
 						$key,
-						function($studyId, $userId, $entryId, $key) { return Paths::fileDataFromData($studyId, $userId, $entryId, $key); },
-						function($userId, $entryId, $key) { return Paths::publicFileDataFromData($userId, $entryId, $key); }
+						function($studyId, $userId, $entryId, $key) use($questionnaireId) { return Paths::fileItemData($studyId, $questionnaireId, $key) . '#' . $entryId; },
+						function($userId, $entryId, $key) use($questionnaireId) { return Paths::publicFileItemData($questionnaireId, $key) . '#' . $entryId; }
 					);
 				default:
 					return $this->getAnswer($dataSet, $key, $backwardsAliases);
