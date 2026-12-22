@@ -272,7 +272,33 @@ class ResponsesStoreFSTest extends BaseDataFolderTestSetup {
 		Configs::getDataStore()->getResponsesStore()->uploadFile($studyId, $this->userId, $identifier, $fileUploader);
 		
 	}
-	
+
+	function test_uploadCsv() {
+		$studyId = 123;
+		$identifier = 10000;
+		$entryId = 47;
+        $targetPath = TEST_DATA_FOLDER . 'item.csv';
+
+        $this->createEmptyStudy($studyId);
+
+        $cache = new DataSetCache();
+        $cache->addToFileCache($studyId, $targetPath . '#' . $entryId, $identifier, 987);
+        $this->saveDataSetCache($cache);
+
+        $testPath = TEST_DATA_FOLDER . 'uploaded.csv';
+        $testContent = "day;start;end\nyesterday;100;200\ntoday;300;400\n";
+        file_put_contents($testPath, $testContent);
+
+        $fileUploader = new FileUploader(['tmp_name' => $testPath]);
+
+        Configs::getDataStore()->getResponsesStore()->uploadCSV($studyId, $this->userId, $identifier, $fileUploader);
+
+		$expectedContent = '"entryId";"userId";"day";"start";"end"' . "\n" . '"47";"userId";"yesterday";"100";"200"' . "\n" . '"47";"userId";"today";"300";"400"';
+        $this->assertEquals($expectedContent, file_get_contents($targetPath));
+
+        $this->assertFileDoesNotExist(PathsFS::filePendingUploads($studyId, $this->userId, $identifier));
+	}
+
 	function test_getLastResponseTimestampOfStudies() {
 		$studyId1 = 123;
 		$studyId2 = 456;

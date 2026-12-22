@@ -43,6 +43,7 @@ class FileUploadTest extends BaseApiTestSetup {
 			if($this->hasUploadException)
 				throw new CriticalException('Unit test exception');
 		});
+		$this->addDataMock($responsesStore, 'uploadCSV');
 		$this->createStoreMock('getResponsesStore', $responsesStore, $observer);
 		
 		return $observer;
@@ -105,6 +106,7 @@ class FileUploadTest extends BaseApiTestSetup {
 		file_put_contents($this->path, "day;start;end\ntoday;1795079140;1795079141\n");
 		require DIR_BASE .'/api/file_uploads.php';
 		$this->expectOutputString(JsonOutput::successObj());
+		$this->assertDataMock('uploadCSV', [$this->studyId, $this->userid, $this->identifier, new FileUploader($_FILES['upload'])]);
 	}
 
 	function test_with_wrong_data_file() {

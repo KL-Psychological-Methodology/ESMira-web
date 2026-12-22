@@ -97,7 +97,11 @@ switch($dataType) {
 try {
 	$uploader = new FileUploader($fileData);
 	$dataStore->getPluginStore()->handleFileUpload($studyId, $userId, $identifier, $uploader);
-	$dataStore->getResponsesStore()->uploadFile($studyId, $userId, $identifier, $uploader);
+	if($dataType === 'Data') {
+		$dataStore->getResponsesStore()->uploadCSV($studyId, $userId, $identifier, $uploader);
+	} else {
+		$dataStore->getResponsesStore()->uploadFile($studyId, $userId, $identifier, $uploader);
+	}
 } catch(CriticalException $e) {
 	echo JsonOutput::error($e->getMessage());
 	return;

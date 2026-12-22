@@ -123,6 +123,66 @@ class ResponsesStoreFS implements ResponsesStore {
 			unlink($mediaZipPath);
 	}
 
+	public function uploadCSV(int $studyId, string $userId, int $identifier, FileUploader $fileUploader) {
+		$waitingPath = PathsFS::filePendingUploads($studyId, $userId, $identifier);
+		if (!file_exists($waitingPath))
+			throw new CriticalException('Not allowed');
+
+		$pendingContent = file_get_contents($waitingPath);
+		if (!$pendingContent)
+			throw new CriticalException('Internal server error');
+
+		$pendingParts = explode('#', $pendingContent);
+
+		if(count($pendingParts) <= 1) {
+			throw new CriticalException('Internal server error');
+		}
+		$targetPath = $pendingParts[0];
+		$entryId = (int) $pendingParts[1];
+
+		$content = $fileUploader->getContent();
+		$columns = ['day', 'start', 'end'];
+
+		$lines = explode("\n", $content);
+		$newLines = [];
+		for($i = 0; $i < count($lines); $i++) {
+			if($i === 0 || empty($lines[$i])) {
+				continue;
+			}
+
+			$session = explode(';', $lines[$i]);
+			if(count($session) != count($columns) || !in_array($session[0], ['yesterday', 'today'], true) || !ctype_digit($session[1]) || !ctype_digit($session[2])) {
+				throw new CriticalException('InternalServerError');
+			}
+
+			$newLine = [Main::escapeCsvValue((string) $entryId), Main::escapeCsvValue($userId), Main::escapeCsvValue($session[0]), Main::escapeCsvValue($session[1]), Main::escapeCsvValue($session[2])];
+
+			$newLines[] = implode (Configs::get('csv_delimiter'), $newLine);
+		}
+
+		$text = '';
+
+		if(!file_exists($targetPath)) {
+			$headers = [Main::escapeCsvValue('entryId'), Main::escapeCsvValue('userId')];
+			foreach($columns as $column) {
+				$headers[] = Main::escapeCsvValue($column);
+			}
+			$text = implode (Configs::get('csv_delimiter'), $headers);
+		}
+
+		foreach($newLines as $newLine) {
+			$text .= "\n" . $newLine;
+		}
+
+		if(file_put_contents($targetPath, $text, FILE_APPEND | LOCK_EX) === false){
+			throw new CriticalException('Could not add content to file');
+		}
+
+        if (!unlink($waitingPath)) {
+        	throw new CriticalException('Uploading failed');
+        }
+	}
+
 	public function getLastResponseTimestampOfStudies(): array {
 		$lastActivities = [];
 		$handle = opendir(PathsFS::folderStudies());
